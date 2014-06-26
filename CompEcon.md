@@ -29,12 +29,18 @@ For notes on solving the complementarity see [this stack overflow note](http://s
 | LPSOLVE  | Solves linear programming problems                                          | `cvxopt` TODO: Fill in function                                | --    |
 | MINMAX   | Minimax transformation for solving NCP as rootfinding problem               | --                                                             | --    |
 | NCPJOSE  | Solves nonlinear complementarity problem using sequential LCP method        | --                                                             | --    |
-| NCPSOLVE | Solves nonlinear complementarity problem                                    | --                                                             | --    |
+| NCPSOLVE | Solves nonlinear complementarity problem                                    | --       `dolo.numeric.optimize.ncpsolve`                                          | --    |
 | NELDMEAD | Maximizes function via Nelder-Mead algorithm                                | `opt.minimize([method='nelder-mead'])`                         | --    |
-| NEWTON   | Computes root of function via Newton's Method with backstepping             | `opt.newtwon`                                                  | --    |
+| NEWTON   | Computes root of function via Newton's Method with backstepping             | `opt.newtwon`, `dolo.numeric.optimize.ncpsolve`                              | --    |
 | OPTSTEP  | Solves a one dimensional optimal step length problem                        | --                                                             | --    |
 | QNEWTON  | Solves unconstrained maximization problem using quasi-Newton                | somewhere in scipy.optimize surely. Need to consult CE source  | --    |
-| SMOOTH   | Reformulates an MCP as a semismooth function                                | --                                                             | --    |
+| SMOOTH   | Reformulates an MCP as a semismooth function                                | -- `dolo.numeric.optimize.smooth`                                  | --    |
+
+Remarks:
+
+- For the sake of clarity, it may be interesting to rewrite in pure python some of these functions that are currently calls to lower level libraries. They can then be compiled using Numba.
+- An important thing to check is what kind of jacobian these methods accept: dense, sparse, serial (special case of sparse)
+
 
 ## Quadrature
 
@@ -53,6 +59,8 @@ For notes on solving the complementarity see [this stack overflow note](http://s
 | QUADRECT | Integrates function on a rectangular region in R^n                           | --     | --    |
 
 ## Function Approximation
+
+There are linear and cubic splines in `dolo.numeric.interpolation`.
 
 | CompEcon |                                 Usage                                 | Python | Julia |
 | -------- | --------------------------------------------------------------------- | ------ | ----- |
@@ -102,9 +110,13 @@ For notes on solving the complementarity see [this stack overflow note](http://s
 | LQAPPROX  | Forms and solves linear-quadratic approximation of DP model                            | --     | --    |
 | MARKOV    | Analyzes Markov transition probability matrices                                        | --     | --    |
 | REMSIMUL  | Simulates state paths in rational expectations models                                  | --     | --    |
-| REMSOLVE  | Solves rational expectations models                                                    | --     | --    |
+| REMSOLVE  | Solves rational expectations models                                                    | `dolo`    | --    |
 | REMSTST   | Computes invariant distribution for rational expectations models                       | --     | --    |
 
+
+Remark: the compecon toolbox defines models as a Matlab file, with a switch variable to choose between equations. `dolo` defines model as YAML files instead and generates the functions on the fly. The spirit is very close though.
+
+Possibly relevant too, by Pierre Haessig: [stodynprog](https://github.com/pierre-haessig/stodynprog)
 
 ## ODE Solvers and Continuous time Dynamic Modeling
 
