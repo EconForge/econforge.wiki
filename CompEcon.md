@@ -14,7 +14,7 @@ For notes on solving the complementarity see [this stack overflow note](http://s
 
 | CompEcon |                                    Usage                                    |                             Python                             | Julia |
 | -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------- | ----- |
-| BISECT   | Uses method of bisection to find roots for 1-D functions                    | `opt.bisect'                                                   | --    |
+| BISECT   | Uses method of bisection to find roots for 1-D functions                    | `opt.bisect`                                                   | --    |
 | BROYDEN  | Computes root of function via Broyden's Inverse Method                      | `opt.broyden1`, `opt.broyden2`, `opt.root([method='broyden*])` | --    |
 | BROYDENX | Computes root of function via Broyden's Method                              | See previous                                                   | --    |
 | FIXPOINT | Computes fixpoint of function using function iteration                      | `opt.fixed_point`                                              | --    |
