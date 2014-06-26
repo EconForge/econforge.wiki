@@ -4,29 +4,37 @@ The CompEcon source comes with a file named `Contents.m` that breaks the functio
 
 ## ROOTFINDING AND OPTIMIZATION
 
-| CompEcon |                                    Usage                                    | Python | Julia |
-| -------- | --------------------------------------------------------------------------- | ------ | ----- |
-| BISECT   | Uses method of bisection to find roots for 1-D functions                    | --     | --    |
-| BROYDEN  | Computes root of function via Broyden's Inverse Method                      | --     | --    |
-| BROYDENX | Computes root of function via Broyden's Method                              | --     | --    |
-| FIXPOINT | Computes fixpoint of function using function iteration                      | --     | --    |
-| GJACOBI  | Solves Ax=b using Jacobi iteration                                          | --     | --    |
-| GOLDEN   | Computes local maximum of univariate function on interval via Golden Search | --     | --    |
-| GOLDENX  | Computes local maximum of univariate function on interval via Golden Search | --     | --    |
-| GSEIDEL  | Solves Ax=b using Gauss-Seidel iteration                                    | --     | --    |
-| LCPBAARD | Uses block Baard method to solve linear complementarity problem             | --     | --    |
-| LCPLEMKE | Solves linear complementarity problem using Lemke's algorithm               | --     | --    |
-| LCPSOLVE | Solves linear complementarity problem using safeguarded Newton method       | --     | --    |
-| LEMKE    | Solves linear complementarity problems (LCPs).                              | --     | --    |
-| LPSOLVE  | Solves linear programming problems                                          | --     | --    |
-| MINMAX   | Minimax transformation for solving NCP as rootfinding problem               | --     | --    |
-| NCPJOSE  | Solves nonlinear complementarity problem using sequential LCP method        | --     | --    |
-| NCPSOLVE | Solves nonlinear complementarity problem                                    | --     | --    |
-| NELDMEAD | Maximizes function via Nelder-Mead algorithm                                | --     | --    |
-| NEWTON   | Computes root of function via Newton's Method with backstepping             | --     | --    |
-| OPTSTEP  | Solves a one dimensional optimal step length problem                        | --     | --    |
-| QNEWTON  | Solves unconstrained maximization problem using quasi-Newton                | --     | --    |
-| SMOOTH   | Reformulates an MCP as a semismooth function                                | --     | --    |
+In this section assume we have run the code:
+
+```python
+import scipy.optimize as opt
+```
+
+For notes on solving the complementarity see [this stack overflow note](http://stackoverflow.com/questions/2171704/how-to-solve-an-lcp-linear-complementarity-problem-in-python)
+
+| CompEcon |                                    Usage                                    |                             Python                             | Julia |
+| -------- | --------------------------------------------------------------------------- | -------------------------------------------------------------- | ----- |
+| BISECT   | Uses method of bisection to find roots for 1-D functions                    | `opt.bisect'                                                   | --    |
+| BROYDEN  | Computes root of function via Broyden's Inverse Method                      | `opt.broyden1`, `opt.broyden2`, `opt.root([method='broyden*])` | --    |
+| BROYDENX | Computes root of function via Broyden's Method                              | See previous                                                   | --    |
+| FIXPOINT | Computes fixpoint of function using function iteration                      | `opt.fixed_point`                                              | --    |
+| GJACOBI  | Solves Ax=b using Jacobi iteration                                          | --                                                             | --    |
+| GOLDEN   | Computes local maximum of univariate function on interval via Golden Search | `opt.golden`                                                   | --    |
+| GOLDENX  | Computes local maximum of univariate function on interval via Golden Search | See Previous                                                   | --    |
+| GSEIDEL  | Solves Ax=b using Gauss-Seidel iteration                                    | --                                                             | --    |
+| LCPBAARD | Uses block Baard method to solve linear complementarity problem             | --                                                             | --    |
+| LCPLEMKE | Solves linear complementarity problem using Lemke's algorithm               | --                                                             | --    |
+| LCPSOLVE | Solves linear complementarity problem using safeguarded Newton method       | --                                                             | --    |
+| LEMKE    | Solves linear complementarity problems (LCPs).                              | --                                                             | --    |
+| LPSOLVE  | Solves linear programming problems                                          | `cvxopt` TODO: Fill in function                                | --    |
+| MINMAX   | Minimax transformation for solving NCP as rootfinding problem               | --                                                             | --    |
+| NCPJOSE  | Solves nonlinear complementarity problem using sequential LCP method        | --                                                             | --    |
+| NCPSOLVE | Solves nonlinear complementarity problem                                    | --                                                             | --    |
+| NELDMEAD | Maximizes function via Nelder-Mead algorithm                                | `opt.minimize([method='nelder-mead'])`                         | --    |
+| NEWTON   | Computes root of function via Newton's Method with backstepping             | `opt.newtwon`                                                  | --    |
+| OPTSTEP  | Solves a one dimensional optimal step length problem                        | --                                                             | --    |
+| QNEWTON  | Solves unconstrained maximization problem using quasi-Newton                | somewhere in scipy.optimize surely. Need to consult CE source  | --    |
+| SMOOTH   | Reformulates an MCP as a semismooth function                                | --                                                             | --    |
 
 ## Quadrature
 
