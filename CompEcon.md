@@ -1,8 +1,38 @@
 One of the main projects we have talked about undertaking is porting much of the functionality from the CompEcon Matlab toolbox to Python and/or Julia. 
 
-Below is a table that includes a column specifying CompEcon functionality and columns for where these features can be found in the python/Julia ecosystems (or if we need to create them ourselves). 
+The CompEcon source comes with a file named `Contents.m` that breaks the functionality down into sections and then functions within each section. We will replicate this formatting here. In each section we will have a table that has 4 columns: (1) CompEcon function(ality) (2) short description of usage (3) where we can find it in the Python ecosystem and (4) where we can find it in the Julia ecosystem.
 
-Let's fill this in as we go and hopefully locate or re-create all the most common functionality from CompEcon.
+## ROOTFINDING AND OPTIMIZATION
 
-| CompEcon | Python | Julia |
-| -------- | ------ | ----- |
+| CompEcon | Usage | Python | Julia |
+| -------- | ------| ------ | ----- |
+
+## Quadrature
+
+| CompEcon | Usage | Python | Julia |
+| -------- | ------| ------ | ----- |
+
+## Function Approximation
+
+| CompEcon | Usage | Python | Julia |
+| -------- | ------| ------ | ----- |
+
+## Discrete Time Dynamic Modeling
+
+| CompEcon | Usage | Python | Julia |
+| -------- | ------| ------ | ----- |
+
+## ODE Solvers and Continuous time Dynamic Modeling
+
+| CompEcon | Usage | Python | Julia |
+| -------- | ------| ------ | ----- |
+
+## Utilities
+
+| CompEcon | Usage | Python | Julia |
+| -------- | ------| ------ | ----- |
+
+## Special Functions and Misc
+
+| CompEcon | Usage | Python | Julia |
+| -------- | ------| ------ | ----- |
