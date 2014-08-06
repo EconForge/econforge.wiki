@@ -44,19 +44,23 @@ Remarks:
 
 ## Quadrature
 
-| CompEcon |                                    Usage                                     | Python | Julia |
-| -------- | ---------------------------------------------------------------------------- | ------ | ----- |
-| QNWBETA  | Computes quadrature nodes and weights for Beta(a,b) distribution             | --     | --    |
-| QNWCHEB  | Computes multivariate Guass-Chebyshev quadrature nodes and weights           | --     | --    |
-| QNWEQUI  | Generates equidistributed sequences                                          | --     | --    |
-| QNWGAMMA | Quadrature nodes and weights for Gamma(a) distribution                       | --     | --    |
-| QNWLEGE  | Computes multivariate Guass-Legendre quadrature nodes and weights            | --     | --    |
-| QNWLOGN  | Computes Gauss-Hermite nodes and weights multivariate lognormal distribution | --     | --    |
-| QNWNORM  | Computes nodes and weights for multivariate normal distribution              | --     | --    |
-| QNWSIMP  | Computes multivariate Simpson quadrature nodes and weights                   | --     | --    |
-| QNWTRAP  | Computes multivariate trapezoid rule quadrature nodes and weights            | --     | --    |
-| QNWUNIF  | Computes nodes and weights for multivariate uniform distribution             | --     | --    |
-| QUADRECT | Integrates function on a rectangular region in R^n                           | --     | --    |
+All quadrature routines have been directly ported to python and live in the `quantecon.quad` module. 
+
+For this reason, the python column does not appear in this table
+
+| CompEcon |                                    Usage                                     | Julia |
+| -------- | ---------------------------------------------------------------------------- | ----- |
+| QNWBETA  | Computes quadrature nodes and weights for Beta(a,b) distribution             | --    |
+| QNWCHEB  | Computes multivariate Guass-Chebyshev quadrature nodes and weights           | --    |
+| QNWEQUI  | Generates equidistributed sequences                                          | --    |
+| QNWGAMMA | Quadrature nodes and weights for Gamma(a) distribution                       | --    |
+| QNWLEGE  | Computes multivariate Guass-Legendre quadrature nodes and weights            | --    |
+| QNWLOGN  | Computes Gauss-Hermite nodes and weights multivariate lognormal distribution | --    |
+| QNWNORM  | Computes nodes and weights for multivariate normal distribution              | --    |
+| QNWSIMP  | Computes multivariate Simpson quadrature nodes and weights                   | --    |
+| QNWTRAP  | Computes multivariate trapezoid rule quadrature nodes and weights            | --    |
+| QNWUNIF  | Computes nodes and weights for multivariate uniform distribution             | --    |
+| QUADRECT | Integrates function on a rectangular region in R^n                           | --    |
 
 ## Function Approximation
 
