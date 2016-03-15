@@ -25,14 +25,14 @@ LCPBAARD | Uses block Baard method to solve linear complementarity problem      
 LCPLEMKE | Solves linear complementarity problem using Lemke's algorithm               | --                                                             | --
 LCPSOLVE | Solves linear complementarity problem using safeguarded Newton method       | --                                                             | --
 LEMKE    | Solves linear complementarity problems (LCPs).                              | --                                                             | --
-LPSOLVE  | Solves linear programming problems                                          | `cvxopt` TODO: Fill in function                                | `MathProgbase.linprog`
+LPSOLVE  | Solves linear programming problems                                          | `opt.linprog`                                                  | `MathProgbase.linprog`
 MINMAX   | Minimax transformation for solving NCP as rootfinding problem               | --                                                             | `NLsolve.mcpsolve(f, xinit, lb, ub, reformulation=:minmax)`
 NCPJOSE  | Solves nonlinear complementarity problem using sequential LCP method        | --                                                             | --
 NCPSOLVE | Solves nonlinear complementarity problem                                    | `dolo.numeric.optimize.ncpsolve`                               | --
 NELDMEAD | Maximizes function via Nelder-Mead algorithm                                | `opt.minimize([method='nelder-mead'])`                         | `Optim.optimize(f, x0, NelderMead())`
 NEWTON   | Computes root of function via Newton's Method with backstepping             | `opt.newtwon`, `dolo.numeric.optimize.ncpsolve`                | `NLsolve.nlsolve`
 OPTSTEP  | Solves a one dimensional optimal step length problem                        | --                                                             | --
-QNEWTON  | Solves unconstrained maximization problem using quasi-Newton                | somewhere in scipy.optimize surely. Need to consult CE source  | `NLopt.Opt(:LD_LBFGSS, ...)`
+QNEWTON  | Solves unconstrained maximization problem using quasi-Newton                | `opt.minimze([method="BFGS"])`                                 | `NLopt.Opt(:LD_LBFGSS, ...)`
 SMOOTH   | Reformulates an MCP as a semismooth function                                | `dolo.numeric.optimize.smooth`                                 | `NLsolve.mcpsolve(f, xinit, lb, ub, reformulation=:smooth)`
 
 Remarks:
@@ -98,21 +98,21 @@ SPLINODE | Computes standard nodes for splines using knot averaging.            
 
 # Discrete Time Dynamic Modeling
 
-CompEcon  | Usage                                                                                  | Python | Julia
---------- | -------------------------------------------------------------------------------------- | ------ | -----------------------------------------------------------
-DDPSIMUL  | Monte Carlo simulation of discrete-state/action controlled Markov process              | --     | `QuantEcon.simulate(ddpr.mc)` (where `ddpr::DPSolveResult`)
-DDPSOLVE  | Solves discrete-state/action dynamic program                                           | --     | `solve(::DiscreteDP, ...)`
-DPCHECK   | Checks derivatives for dp files                                                        | --     | --
-DISCRAND  | Discrete random variable simulator                                                     | --     | --
-DPSIMUL   | Monte Carlo simulation of discrete time controlled Markov process                      | --     | --
-DPSOLVE   | Solves discrete time continuous-state/action dynamic program                           | --     | --
-DPSTST    | Computes invariant distribution for continuous-state/action controlled dynamic program | --     | --
-GAMESOLVE | Solves discrete time continuous-state/action Bellman equations for dynamic games       | --     | --
-LQAPPROX  | Forms and solves linear-quadratic approximation of DP model                            | --     | --
-MARKOV    | Analyzes Markov transition probability matrices                                        | --     | `QuantEcon.MarkovChain` methods
-REMSIMUL  | Simulates state paths in rational expectations models                                  | --     | --
-REMSOLVE  | Solves rational expectations models                                                    | `dolo` | --
-REMSTST   | Computes invariant distribution for rational expectations models                       | --     | --
+CompEcon  | Usage                                                                                  | Python                          | Julia
+--------- | -------------------------------------------------------------------------------------- | ------------------------------- | -----------------------------------------------------------
+DDPSIMUL  | Monte Carlo simulation of discrete-state/action controlled Markov process              | --                              | `QuantEcon.simulate(ddpr.mc)` (where `ddpr::DPSolveResult`)
+DDPSOLVE  | Solves discrete-state/action dynamic program                                           | `DiscreteDP.solve`              | `solve(::DiscreteDP, ...)`
+DPCHECK   | Checks derivatives for dp files                                                        | --                              | --
+DISCRAND  | Discrete random variable simulator                                                     | --                              | --
+DPSIMUL   | Monte Carlo simulation of discrete time controlled Markov process                      | --                              | --
+DPSOLVE   | Solves discrete time continuous-state/action dynamic program                           | --                              | --
+DPSTST    | Computes invariant distribution for continuous-state/action controlled dynamic program | --                              | --
+GAMESOLVE | Solves discrete time continuous-state/action Bellman equations for dynamic games       | --                              | --
+LQAPPROX  | Forms and solves linear-quadratic approximation of DP model                            | --                              | --
+MARKOV    | Analyzes Markov transition probability matrices                                        | `quantecon.MarkovChain` methods | `QuantEcon.MarkovChain` methods
+REMSIMUL  | Simulates state paths in rational expectations models                                  | --                              | --
+REMSOLVE  | Solves rational expectations models                                                    | `dolo`                          | --
+REMSTST   | Computes invariant distribution for rational expectations models                       | --                              | --
 
 Remark: the compecon toolbox defines models as a Matlab file, with a switch variable to choose between equations. `dolo` defines model as YAML files instead and generates the functions on the fly. The spirit is very close though.
 
@@ -158,18 +158,18 @@ OPTSET    | Utility to set function options                                 | --
 
 # Special Functions and Misc
 
-CompEcon | Usage                                                      | Python | Julia
--------- | ---------------------------------------------------------- | ------ | ----------------------------------------
-BAW      | Barone-Adesi/Whaley American option pricing model          | --     | --
-BS       | Black-Scholes option pricing model                         | --     | --
-CDFN     | Computes the CDF of the standard normal distribution       | --     | `cdf(Distributions.Normal(...), ...)`
-CONFHYP  | Computes the confluent hypergeometric function             | --     | --
-DIGAMMA  | Computes the digamma (psi) function for positive arguments | --     | `Base.digamma`
-FDHESS   | Computes finite difference Hessian                         | --     | `Calculus.hessian`
-FDJAC    | Computes two-sided finite difference Jacobian              | --     | `Calculus.gradient`
-FHESS    | Alternative finite difference Hessian procedure            | --     | NA
-FJAC     | Alternative finite difference Jacobian procedure           | --     | NA
-IMPVOL   | Computes option implied volatilities                       | --     | --
-MONTNORM | Computes pseudo-random multivariate normal variates        | --     | `rand(Distributions.MvNormal(...), ...)`
-PSI      | Calculates the value of the psi (digamma) function         | --     | `Base.digamma`
-TRIGAMMA | Calculates the value of the trigamma function              | --     | `Base.trigamma`
+CompEcon | Usage                                                      | Python                                           | Julia
+-------- | ---------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------
+BAW      | Barone-Adesi/Whaley American option pricing model          | --                                               | --
+BS       | Black-Scholes option pricing model                         | --                                               | --
+CDFN     | Computes the CDF of the standard normal distribution       | `scipy.stats.norm.cdf(x, 0, 1)`                  | `cdf(Distributions.Normal(...), ...)`
+CONFHYP  | Computes the confluent hypergeometric function             | `scipy.special.hyp1f1` or `scipy.special.hyp1f2` | --
+DIGAMMA  | Computes the digamma (psi) function for positive arguments | `scipy.special.digamma`                          | `Base.digamma`
+FDHESS   | Computes finite difference Hessian                         | `numdifftools.Hessian(f)(x)`                     | `Calculus.hessian`
+FDJAC    | Computes two-sided finite difference Jacobian              | `numdifftools.Hessian(f)(x)`                     | `Calculus.gradient`
+FHESS    | Alternative finite difference Hessian procedure            | NA                                               | NA
+FJAC     | Alternative finite difference Jacobian procedure           | NA                                               | NA
+IMPVOL   | Computes option implied volatilities                       | --                                               | --
+MONTNORM | Computes pseudo-random multivariate normal variates        | `st.multivariate_normal.rvs(mu, sig, size=(...))`  | `rand(Distributions.MvNormal(...), ...)`
+PSI      | Calculates the value of the psi (digamma) function         | `scipy.special.digamma`                          | `Base.digamma`
+TRIGAMMA | Calculates the value of the trigamma function              | `special.polygamma(1, x)`                        | `Base.trigamma`
